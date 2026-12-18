@@ -4,10 +4,10 @@ Port of the Levi Launcher mod `Ore ESP (Custom Blocks)` by Zxwmwmwm (`1.0.0hf2-c
 
 ## Download
 
-See the Releases page for the installable `.levipack`:
+See the [Releases page](https://github.com/HAISE39/Ore-ESP-Custom-Blocks-26.71/releases/latest) for the installable `.levipack`:
 `OreESPCustomBlocks-1.0.0hf2-custom.4-rc.1-port.26.71-arm64-v8a.levipack`
 
-SHA-256: `0aee95f233af86ef8191b7172209d4c002a6fccb875b61417b9f8924cb558fb2`
+SHA-256: `fc8cc4777b885998a9b2fca6de20642629a9dbdd8e8bb37b302aeec887cd170a`
 
 ## What changed
 
@@ -25,8 +25,8 @@ The mod still contains Bedrock struct offsets tuned for 1.26.66.1 (for example `
 
 ## Build
 
-`work/build_port.py` patches the original `liboreesp.so` and repackages the `.levipack`. It needs the original extracted mod files and a 1.26.71.1 `libminecraftpe.so`.
+The GitHub Actions workflow (`.github/workflows/build-release.yml`) downloads the original 1.26.66.1 `.levipack`, runs `build_port.py`, and attaches the result to the release. `build_port.py` patches the original `liboreesp.so`, updates the manifest, and repackages the `.levipack`.
 
 ## License
 
-MIT, (c) 2026 Zxwmwmwm. Original mod by Zxwmwmwm; see `LICENSE`.
+MIT, (c) 2026 Zxwmwmwm. Original mod by Zxwmwmwm; see `LICENSE` in the `.levipack`.

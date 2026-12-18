@@ -1,0 +1,33 @@
+name: Build and attach levipack
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download original mod (1.26.66.1)
+        run: |
+          mkdir -p in
+          curl -sSL --fail -o in/OreESP-custom-blocks-original.levipack \
+            "https://www.dropbox.com/scl/fi/67s9448qrftms9yapszn7/OreESPCustomBlocks-1.0.0hf2-custom.4-rc.1-arm64-v8a.levipack?rlkey=v92yjimfgcxbeg3pdaavwyla6&st=azkv59z0&dl=1"
+          ls -la in
+
+      - name: Build port
+        run: python3 build_port.py
+
+      - name: Attach levipack to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "v1.0.0hf2-custom.4-rc.1-port.26.71" \
+            out/OreESPCustomBlocks-1.0.0hf2-custom.4-rc.1-port.26.71-arm64-v8a.levipack \
+            --clobber --repo "${{ github.repository }}"
