@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "type": "preload-native",
+  "name": "Ore ESP (Custom Blocks)",
+  "version": "1.0.0hf2-custom.4-rc.1-port.26.71",
+  "author": "Zxwmwmwm",
+  "entry": "liboreesp.so",
+  "icon": "icon.png",
+  "minecraft_versions": [
+    "1.26.71.1"
+  ],
+  "description": "Ore ESP with optional exact-ID targets and a 0\u20131,000 tick scan interval; ported to 1.26.71.1 (26.71) ARM64."
+}
